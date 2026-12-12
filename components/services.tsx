@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  ArrowRight,
   Wrench,
   MonitorCog,
   FileCheck2,
@@ -36,6 +37,7 @@ export function Services() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {t.services.items.map(([title, description], index) => {
             const Icon = serviceIcons[index]
+            const hasPortfolio = index === 5
 
             return (
             <article
@@ -47,6 +49,15 @@ export function Services() {
               </div>
               <h3 className="font-heading text-lg font-semibold text-card-foreground">{title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+              {hasPortfolio && (
+                <a
+                  href="#proyectos"
+                  className="mt-auto inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-brand-orange"
+                >
+                  {t.actions.viewProjects}
+                  <ArrowRight className="size-4" />
+                </a>
+              )}
             </article>
             )
           })}

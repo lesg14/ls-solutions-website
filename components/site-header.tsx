@@ -11,6 +11,7 @@ import { siteConfig, whatsappLink } from "@/lib/site"
 
 const navLinks = [
   { href: "#servicios", key: "services" },
+  { href: "#proyectos", key: "projects" },
   { href: "#nosotros", key: "about" },
   { href: "#contacto", key: "contact" },
 ] as const
@@ -74,7 +75,7 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Navegación principal">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -86,7 +87,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <PreferenceControls />
           <a
             href={whatsappLink("Hola LS Solutions, quiero más información sobre sus servicios.")}
@@ -101,7 +102,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-foreground md:hidden"
+          className="inline-flex items-center justify-center rounded-md p-2 text-foreground lg:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
@@ -111,7 +112,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background md:hidden">
+        <div className="border-t border-border bg-background lg:hidden">
           <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4" aria-label="Navegación móvil">
             {navLinks.map((link) => (
               <a
