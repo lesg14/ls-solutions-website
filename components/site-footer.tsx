@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { WhatsappIcon, InstagramIcon, FacebookIcon } from "@/components/brand-icons"
 import { siteConfig, whatsappLink } from "@/lib/site"
 import { useSitePreferences } from "@/components/site-preferences"
@@ -16,8 +17,19 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-background text-foreground dark:bg-secondary dark:text-secondary-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 md:flex-row md:items-center md:justify-between md:px-6">
         <div className="flex flex-col gap-4">
-          <span className="font-heading text-2xl font-extrabold tracking-tight">
-            LS <span className="text-primary">SOLUTIONS</span>
+          <span className="flex w-fit items-center gap-3">
+            <span className="flex size-12 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-white/15">
+              <Image
+                src="/images/ls-solutions-mark.png"
+                alt="Logo de LS Solutions"
+                width={475}
+                height={430}
+                className="h-full w-full object-contain p-0.5"
+              />
+            </span>
+            <span className="font-heading text-2xl font-extrabold tracking-tight">
+              LS <span className="text-primary">SOLUTIONS</span>
+            </span>
           </span>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground dark:text-secondary-foreground/60">
             {t.footer.description}

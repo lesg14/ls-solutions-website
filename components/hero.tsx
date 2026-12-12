@@ -17,8 +17,8 @@ export function Hero() {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-2 md:px-6 md:py-24">
         <div className="flex flex-col gap-6">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-            <ShieldCheck className="size-4 text-primary" />
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-brand-orange/40 bg-accent px-4 py-1.5 text-sm font-medium text-accent-foreground">
+            <ShieldCheck className="size-4 text-brand-orange" />
             {t.hero.badge}
           </span>
           <h1 className="text-balance font-heading text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
@@ -56,7 +56,7 @@ export function Hero() {
               <dd className="text-xs text-muted-foreground dark:text-secondary-foreground/60">{t.hero.servicesCount}</dd>
             </div>
             <div>
-              <dt className="text-2xl font-bold text-primary">100%</dt>
+              <dt className="text-2xl font-bold text-brand-orange">100%</dt>
               <dd className="text-xs text-muted-foreground dark:text-secondary-foreground/60">{t.hero.personalized}</dd>
             </div>
             <div>
@@ -67,7 +67,10 @@ export function Hero() {
         </div>
 
         <div className="relative">
-          <div className="absolute -inset-4 rounded-3xl bg-primary/20 blur-2xl" aria-hidden="true" />
+          <div
+            className="absolute -inset-6 rounded-3xl bg-[radial-gradient(circle_at_25%_35%,var(--primary)_0%,transparent_52%),radial-gradient(circle_at_75%_70%,var(--brand-orange)_0%,transparent_48%)] opacity-20 blur-2xl"
+            aria-hidden="true"
+          />
           <Image
             src="/images/hero-tech.png"
             alt="Técnico de LS Solutions reparando un computador de escritorio"

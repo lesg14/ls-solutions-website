@@ -57,16 +57,20 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
-        <a href="#inicio" className="flex items-center gap-2" aria-label="LS Solutions inicio">
-          <span className="flex items-center rounded-xl bg-white px-2.5 py-1.5 shadow-sm ring-1 ring-black/5">
+        <a href="#inicio" className="flex items-center gap-2.5" aria-label="LS Solutions inicio">
+          <span className="flex size-11 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-primary/15">
             <Image
-              src="/images/ls-solutions-logo.png"
-              alt="Logo de LS Solutions"
-              width={150}
-              height={48}
-              className="h-8 w-auto"
+              src="/images/ls-solutions-mark.png"
+              alt=""
+              width={475}
+              height={430}
+              className="h-full w-full object-contain p-0.5"
               priority
             />
+          </span>
+          <span className="font-heading text-sm font-extrabold tracking-tight sm:text-base">
+            <span className="text-primary">LS</span>{" "}
+            <span className="text-foreground">SOLUTIONS</span>
           </span>
         </a>
 

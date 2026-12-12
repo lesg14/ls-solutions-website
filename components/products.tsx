@@ -104,7 +104,7 @@ export default function ProductsSection() {
   return (
     <section
       id="productos"
-      className="bg-zinc-100 px-6 py-20 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 md:px-16"
+      className="bg-muted/50 px-6 py-20 text-foreground md:px-16"
     >
       <div className="mx-auto max-w-7xl space-y-10">
         <div className="space-y-3">
@@ -112,7 +112,7 @@ export default function ProductsSection() {
             {t.products.available}
           </span>
           <h2 className="text-3xl font-bold tracking-tight md:text-5xl">{t.products.title}</h2>
-          <p className="max-w-2xl text-zinc-600 dark:text-zinc-400">
+          <p className="max-w-2xl text-muted-foreground">
             {t.products.description}
           </p>
         </div>
@@ -126,8 +126,8 @@ export default function ProductsSection() {
               onClick={() => setActiveCategory(category.value)}
               className={`rounded-lg px-4 py-2 text-sm font-medium transition-all ${
                 activeCategory === category.value
-                  ? "bg-zinc-900 text-white shadow-sm dark:bg-white dark:text-zinc-900"
-                  : "border border-zinc-200 bg-white text-zinc-600 hover:border-primary/30 hover:text-primary dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "border border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-primary"
               }`}
             >
               {category.value === "Todos"
@@ -137,7 +137,7 @@ export default function ProductsSection() {
           ))}
         </div>
 
-        {isLoading && <p className="text-zinc-600 dark:text-zinc-400">{t.products.loading}</p>}
+        {isLoading && <p className="text-muted-foreground">{t.products.loading}</p>}
 
         {error && (
           <p
@@ -149,7 +149,7 @@ export default function ProductsSection() {
         )}
 
         {!isLoading && !error && filteredProducts.length === 0 && (
-          <p className="rounded-xl border border-zinc-200 bg-white p-8 text-center text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+          <p className="rounded-xl border border-border bg-card p-8 text-center text-muted-foreground">
             {t.products.empty}
           </p>
         )}
@@ -162,10 +162,10 @@ export default function ProductsSection() {
               return (
                 <article
                   key={product.id}
-                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg"
                 >
                 <div className="flex flex-1 flex-col">
-                  <div className="relative aspect-square w-full overflow-hidden bg-zinc-50 dark:bg-zinc-950">
+                  <div className="relative aspect-square w-full overflow-hidden bg-muted/50">
                     <Image
                       src={product.image_url}
                       alt={displayProduct.name}
@@ -185,20 +185,20 @@ export default function ProductsSection() {
                   </div>
 
                   <div className="flex flex-1 flex-col gap-2 p-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       {displayProduct.category}
                     </span>
-                    <h3 className="line-clamp-2 text-base font-medium leading-snug text-zinc-900 dark:text-zinc-100">
+                    <h3 className="line-clamp-2 text-base font-medium leading-snug text-card-foreground">
                       {displayProduct.name}
                     </h3>
-                    <p className="line-clamp-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                    <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                       {displayProduct.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-3 border-t border-zinc-100 p-4 dark:border-zinc-800">
-                  <span className="block text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white">
+                <div className="space-y-3 border-t border-border p-4">
+                  <span className="block text-2xl font-semibold tracking-tight text-card-foreground">
                     {priceFormatter.format(product.price)}
                   </span>
                   <button
