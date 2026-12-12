@@ -46,13 +46,14 @@ export const productTranslations = {
 
 export const messages = {
   es: {
-    nav: { services: "Servicios", products: "Productos", about: "Nosotros", contact: "Contacto" },
+    nav: { services: "Servicios", projects: "Proyectos", products: "Productos", about: "Nosotros", contact: "Contacto" },
     actions: {
       writeUs: "Escríbenos",
       writeUsWhatsapp: "Escríbenos por WhatsApp",
       requestService: "Solicitar servicio",
       viewServices: "Ver servicios",
       freeAdvice: "Pedir asesoría gratis",
+      viewProjects: "Ver proyectos",
       sendWhatsapp: "Enviar por WhatsApp",
       consult: "Consultar",
       outOfStock: "Sin stock",
@@ -85,6 +86,17 @@ export const messages = {
         ["Automatización de procesos", "Automatizamos tareas administrativas repetitivas para ahorrarte tiempo y reducir errores."],
         ["Asesoría tecnológica", "Te orientamos para tomar las mejores decisiones en equipos, software y soluciones digitales."],
       ],
+    },
+    portfolio: {
+      eyebrow: "Proyectos realizados",
+      title: "Desarrollos web creados para funcionar y crecer",
+      description: "Explora ejemplos reales de sitios que combinan diseño claro, experiencia móvil y herramientas pensadas para convertir visitas en oportunidades.",
+      technologies: "Tecnologías utilizadas",
+      visit: "Visitar",
+      ctaTitle: "Tu próximo proyecto puede estar aquí",
+      ctaDescription: "Cuéntanos tu idea y te asesoramos para crear un sitio que represente tu marca y ayude a tu negocio a alcanzar sus objetivos.",
+      ctaAction: "Hablemos de tu proyecto",
+      whatsappMessage: "Hola LS Solutions, quiero desarrollar una página web para mi negocio.",
     },
     about: {
       eyebrow: "Sobre nosotros",
@@ -145,13 +157,14 @@ export const messages = {
     preferences: { theme: "Cambiar tema", language: "Cambiar idioma", light: "Claro", dark: "Oscuro" },
   },
   en: {
-    nav: { services: "Services", products: "Products", about: "About us", contact: "Contact" },
+    nav: { services: "Services", projects: "Projects", products: "Products", about: "About us", contact: "Contact" },
     actions: {
       writeUs: "Contact us",
       writeUsWhatsapp: "Contact us on WhatsApp",
       requestService: "Request service",
       viewServices: "View services",
       freeAdvice: "Get free advice",
+      viewProjects: "View projects",
       sendWhatsapp: "Send via WhatsApp",
       consult: "Ask about it",
       outOfStock: "Out of stock",
@@ -183,6 +196,17 @@ export const messages = {
         ["Process automation", "We automate repetitive administrative tasks to save time and reduce errors."],
         ["Technology consulting", "Guidance to make the best decisions about equipment, software, and digital solutions."],
       ],
+    },
+    portfolio: {
+      eyebrow: "Completed projects",
+      title: "Web developments built to work and grow",
+      description: "Explore real examples that combine clear design, mobile experiences, and tools designed to turn visits into opportunities.",
+      technologies: "Technologies used",
+      visit: "Visit",
+      ctaTitle: "Your next project could be here",
+      ctaDescription: "Tell us your idea and we will help you create a website that represents your brand and supports your business goals.",
+      ctaAction: "Let's discuss your project",
+      whatsappMessage: "Hello LS Solutions, I would like to develop a website for my business.",
     },
     about: {
       eyebrow: "About us",
@@ -243,13 +267,14 @@ export const messages = {
     preferences: { theme: "Change theme", language: "Change language", light: "Light", dark: "Dark" },
   },
   fr: {
-    nav: { services: "Services", products: "Produits", about: "À propos", contact: "Contact" },
+    nav: { services: "Services", projects: "Projets", products: "Produits", about: "À propos", contact: "Contact" },
     actions: {
       writeUs: "Écrivez-nous",
       writeUsWhatsapp: "Écrivez-nous sur WhatsApp",
       requestService: "Demander un service",
       viewServices: "Voir les services",
       freeAdvice: "Demander un conseil gratuit",
+      viewProjects: "Voir les projets",
       sendWhatsapp: "Envoyer par WhatsApp",
       consult: "Consulter",
       outOfStock: "Épuisé",
@@ -281,6 +306,17 @@ export const messages = {
         ["Automatisation des processus", "Automatisation des tâches répétitives pour gagner du temps et réduire les erreurs."],
         ["Conseil technologique", "Accompagnement pour choisir les meilleurs équipements, logiciels et solutions."],
       ],
+    },
+    portfolio: {
+      eyebrow: "Projets réalisés",
+      title: "Des développements web conçus pour évoluer",
+      description: "Découvrez des exemples concrets alliant design clair, expérience mobile et outils pensés pour transformer les visites en opportunités.",
+      technologies: "Technologies utilisées",
+      visit: "Visiter",
+      ctaTitle: "Votre prochain projet peut être ici",
+      ctaDescription: "Présentez-nous votre idée et nous vous aiderons à créer un site qui représente votre marque et soutient vos objectifs.",
+      ctaAction: "Parlons de votre projet",
+      whatsappMessage: "Bonjour LS Solutions, je souhaite développer un site web pour mon entreprise.",
     },
     about: {
       eyebrow: "À propos de nous",
