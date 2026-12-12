@@ -36,8 +36,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/ls-solutions-logo.png',
-        width: 512,
-        height: 164,
+        width: 768,
+        height: 768,
         alt: 'Logo de LS Solutions',
       },
     ],
@@ -73,10 +73,6 @@ export const metadata: Metadata = {
         url: '/icon-dark-32x32.png',
         media: '(prefers-color-scheme: dark)',
       },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
     ],
     apple: '/apple-icon.png',
   },
@@ -85,8 +81,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
+    { media: '(prefers-color-scheme: light)', color: '#1f5bc6' },
+    { media: '(prefers-color-scheme: dark)', color: '#071425' },
   ],
 }
 
