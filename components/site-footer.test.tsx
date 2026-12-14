@@ -22,5 +22,9 @@ describe("SiteFooter", () => {
       "href",
       expect.stringContaining("facebook.com"),
     )
+    expect(screen.getByRole("link", { name: "Política de privacidad" })).toHaveAttribute(
+      "href",
+      "/privacidad",
+    )
   })
 })

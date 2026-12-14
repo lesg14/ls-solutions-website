@@ -3,6 +3,11 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 import { Contact } from "./contact"
 import { renderWithPreferences } from "@/test/render"
+import { trackWhatsAppConversion } from "@/lib/analytics"
+
+vi.mock("@/lib/analytics", () => ({
+  trackWhatsAppConversion: vi.fn(),
+}))
 
 describe("Contact", () => {
   it("builds and opens a WhatsApp request from the form", async () => {
@@ -21,6 +26,10 @@ describe("Contact", () => {
     expect(decodeURIComponent(String(url))).toContain("soy Luis")
     expect(decodeURIComponent(String(url))).toContain("Desarrollo de página web")
     expect(decodeURIComponent(String(url))).toContain("Necesito una cotización")
+    expect(trackWhatsAppConversion).toHaveBeenCalledWith(
+      "contact-form",
+      "Desarrollo de página web",
+    )
   })
 
   it("exposes direct and social contact links", () => {

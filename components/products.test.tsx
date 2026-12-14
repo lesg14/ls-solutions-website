@@ -74,12 +74,14 @@ describe("ProductsSection", () => {
   })
 
   it("shows an explicit error when Supabase cannot load the catalog", async () => {
+    const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => undefined)
     mockProductQuery({ data: null, error: { message: "connection failed" } })
     renderWithPreferences(<ProductsSection />)
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "No se pudo cargar el catálogo: connection failed",
     )
+    expect(consoleSpy).toHaveBeenCalledWith("Catalog load failed", expect.any(Error))
   })
 
   it("shows an empty state when there are no products", async () => {

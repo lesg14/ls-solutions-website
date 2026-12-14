@@ -6,6 +6,7 @@ import { getSupabaseBrowserClient } from "@/lib/supabase"
 import { whatsappLink } from "@/lib/site"
 import { useSitePreferences } from "@/components/site-preferences"
 import { productTranslations } from "@/lib/i18n"
+import { trackCatalogError, trackWhatsAppConversion } from "@/lib/analytics"
 
 interface Product {
   id: string
@@ -69,7 +70,12 @@ export default function ProductsSection() {
         }
       } catch (loadError) {
         if (!cancelled) {
-          setError(loadError instanceof Error ? loadError.message : "No se pudo cargar el catálogo.")
+          const catalogError =
+            loadError instanceof Error
+              ? loadError
+              : new Error("No se pudo cargar el catálogo.")
+          setError(catalogError.message)
+          trackCatalogError(catalogError)
         }
       } finally {
         if (!cancelled) {
@@ -94,6 +100,7 @@ export default function ProductsSection() {
   )
 
   function handleWhatsAppBuy(productName: string) {
+    trackWhatsAppConversion("product", productName)
     window.open(
       whatsappLink(`${t.products.buyMessage} ${productName}.`),
       "_blank",

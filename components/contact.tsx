@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { WhatsappIcon, InstagramIcon, FacebookIcon } from "@/components/brand-icons"
 import { siteConfig, whatsappLink } from "@/lib/site"
 import { useSitePreferences } from "@/components/site-preferences"
+import { trackWhatsAppConversion } from "@/lib/analytics"
 
 export function Contact() {
   const { t } = useSitePreferences()
@@ -20,6 +21,7 @@ export function Contact() {
       `Hola LS Solutions, soy ${name || "un cliente"}.` +
       `\nServicio de interés: ${serviceOptions[serviceIndex]}.` +
       (message ? `\nMensaje: ${message}` : "")
+    trackWhatsAppConversion("contact-form", serviceOptions[serviceIndex])
     window.open(whatsappLink(text), "_blank", "noopener,noreferrer")
   }
 
@@ -115,6 +117,7 @@ export function Contact() {
                 href={whatsappLink("Hola LS Solutions, quiero más información.")}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppConversion("contact-direct")}
                 className="mt-4 flex items-center gap-3 text-sm"
               >
                 <span className="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -136,6 +139,7 @@ export function Contact() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => label === "WhatsApp" && trackWhatsAppConversion("contact-direct")}
                       className="flex items-center gap-3 rounded-lg p-2 text-sm transition-colors hover:bg-muted"
                     >
                       <span className="flex size-10 items-center justify-center rounded-full bg-accent text-primary">

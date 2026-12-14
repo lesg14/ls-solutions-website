@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { useSitePreferences } from "@/components/site-preferences"
 import { portfolioProjects } from "@/lib/portfolio"
 import { whatsappLink } from "@/lib/site"
+import { trackWhatsAppConversion } from "@/lib/analytics"
 
 export function Portfolio() {
   const { locale, t } = useSitePreferences()
@@ -103,6 +104,7 @@ export function Portfolio() {
               href={whatsappLink(t.portfolio.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppConversion("portfolio")}
               className={buttonVariants({ size: "lg", className: "mt-6" })}
             >
               {t.portfolio.ctaAction}

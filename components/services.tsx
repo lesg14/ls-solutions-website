@@ -15,6 +15,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { WhatsappIcon } from "@/components/brand-icons"
 import { whatsappLink } from "@/lib/site"
 import { useSitePreferences } from "@/components/site-preferences"
+import { trackWhatsAppConversion } from "@/lib/analytics"
 
 const serviceIcons = [Wrench, MonitorCog, FileCheck2, HardDrive, Gauge, CodeXml, Workflow, Cpu]
 
@@ -74,6 +75,7 @@ export function Services() {
             href={whatsappLink(t.services.adviceMessage)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppConversion("services")}
             className={buttonVariants({ size: "lg" })}
           >
             <WhatsappIcon className="size-4" />

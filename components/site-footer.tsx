@@ -4,6 +4,7 @@ import Image from "next/image"
 import { WhatsappIcon, InstagramIcon, FacebookIcon } from "@/components/brand-icons"
 import { siteConfig, whatsappLink } from "@/lib/site"
 import { useSitePreferences } from "@/components/site-preferences"
+import { trackWhatsAppConversion } from "@/lib/analytics"
 
 export function SiteFooter() {
   const { t } = useSitePreferences()
@@ -45,6 +46,7 @@ export function SiteFooter() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => label === "WhatsApp" && trackWhatsAppConversion("footer")}
                 aria-label={label}
                 className="flex size-10 items-center justify-center rounded-full bg-foreground/10 text-foreground transition-colors hover:bg-primary hover:text-primary-foreground dark:bg-secondary-foreground/10 dark:text-secondary-foreground"
               >
@@ -58,9 +60,15 @@ export function SiteFooter() {
 
       <div className="border-t border-foreground/10 dark:border-secondary-foreground/10">
         <div className="mx-auto max-w-6xl px-4 py-6 md:px-6">
-          <p className="text-center text-xs text-muted-foreground dark:text-secondary-foreground/50">
+          <div className="flex flex-col items-center justify-center gap-2 text-center text-xs text-muted-foreground sm:flex-row dark:text-secondary-foreground/50">
+            <a href="/privacidad" className="underline-offset-4 hover:underline">
+              Política de privacidad
+            </a>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <p>
             &copy; {new Date().getFullYear()} LS Solutions. {t.footer.rights}
-          </p>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { WhatsappIcon } from "@/components/brand-icons"
 import { whatsappLink } from "@/lib/site"
 import { useSitePreferences } from "@/components/site-preferences"
+import { trackWhatsAppConversion } from "@/lib/analytics"
 
 export function Hero() {
   const { t } = useSitePreferences()
@@ -32,6 +33,7 @@ export function Hero() {
               href={whatsappLink(t.hero.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppConversion("hero")}
               className={buttonVariants({ size: "lg" })}
             >
               <WhatsappIcon className="size-4" />

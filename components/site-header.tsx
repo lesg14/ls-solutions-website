@@ -8,6 +8,7 @@ import { WhatsappIcon } from "@/components/brand-icons"
 import { useSitePreferences } from "@/components/site-preferences"
 import { localeLabels, type Locale } from "@/lib/i18n"
 import { siteConfig, whatsappLink } from "@/lib/site"
+import { trackWhatsAppConversion } from "@/lib/analytics"
 
 const navLinks = [
   { href: "#servicios", key: "services" },
@@ -93,6 +94,7 @@ export function SiteHeader() {
             href={whatsappLink("Hola LS Solutions, quiero más información sobre sus servicios.")}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppConversion("header")}
             className={buttonVariants()}
           >
             <WhatsappIcon className="size-4" />
@@ -128,7 +130,10 @@ export function SiteHeader() {
               href={whatsappLink("Hola LS Solutions, quiero más información sobre sus servicios.")}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                trackWhatsAppConversion("header")
+                setOpen(false)
+              }}
               className={buttonVariants({ className: "mt-2" })}
             >
               <WhatsappIcon className="size-4" />
