@@ -5,6 +5,8 @@ __v0_jsx-dev-runtime.ts
 .snowflake/
 .v0-trash/
 .vercel/
+test-results/
+playwright-report/
 
 # Environment variables
 .env
