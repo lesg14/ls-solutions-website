@@ -46,7 +46,7 @@ export const portfolioProjects: PortfolioProject[] = [
       es: {
         category: "Sistema de gestión",
         description:
-          "Plataforma integral para administrar miembros, membresías, pagos, asistencia y control de acceso de un gimnasio.",
+          "Plataforma integral para administrar miembros, membresías, pagos, asistencia y control de acceso del gimnasio Passion Fitness.",
       },
       en: {
         category: "Management system",
