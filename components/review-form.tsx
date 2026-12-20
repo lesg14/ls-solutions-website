@@ -1,10 +1,11 @@
 "use client"
 
+import Link from "next/link"
 import { useState, type FormEvent } from "react"
-import { Send, Star } from "lucide-react"
+import { ArrowRight, CircleCheck, Send, Star } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { useSitePreferences } from "@/components/site-preferences"
-import { reviewServices, submitReview, type Review } from "@/lib/reviews"
+import { reviewServices, submitReview } from "@/lib/reviews"
 
 const RATINGS = [1, 2, 3, 4, 5]
 const MIN_NAME = 2
@@ -15,7 +16,7 @@ const fieldClass =
 
 type Status = "idle" | "sending" | "sent" | "incomplete" | "failed"
 
-export function ReviewForm({ onPublished }: { onPublished: (review: Review) => void }) {
+export function ReviewForm() {
   const { t } = useSitePreferences()
   const copy = t.testimonials.form
   const [rating, setRating] = useState(0)
@@ -23,8 +24,7 @@ export function ReviewForm({ onPublished }: { onPublished: (review: Review) => v
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const form = event.currentTarget
-    const data = new FormData(form)
+    const data = new FormData(event.currentTarget)
     const name = String(data.get("name")).trim()
     const comment = String(data.get("comment")).trim()
 
@@ -38,29 +38,41 @@ export function ReviewForm({ onPublished }: { onPublished: (review: Review) => v
 
     setStatus("sending")
     try {
-      const review = await submitReview({
+      await submitReview({
         name,
         comment,
         rating,
         service: reviewServices[Number(data.get("service"))],
       })
-      form.reset()
-      setRating(0)
       setStatus("sent")
-      onPublished(review)
     } catch (error) {
       console.error("Review submission failed", error)
       setStatus("failed")
     }
   }
 
+  if (status === "sent") {
+    return (
+      <div className="flex flex-col items-center gap-6 rounded-2xl border border-border bg-card p-8 text-center">
+        <CircleCheck className="size-12 text-primary" aria-hidden="true" />
+        <p role="status" className="font-heading text-xl font-semibold text-card-foreground">
+          {copy.sent}
+        </p>
+        <Link href="/#testimonios" className={buttonVariants({ size: "lg" })}>
+          {copy.view}
+          <ArrowRight className="size-4" />
+        </Link>
+      </div>
+    )
+  }
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto mt-12 flex max-w-2xl flex-col gap-5 rounded-2xl border border-border bg-card p-6 md:p-8"
+      className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 md:p-8"
     >
       <div>
-        <h3 className="font-heading text-xl font-semibold text-card-foreground">{copy.title}</h3>
+        <h1 className="font-heading text-2xl font-bold text-card-foreground">{copy.title}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
       </div>
 
@@ -158,11 +170,6 @@ export function ReviewForm({ onPublished }: { onPublished: (review: Review) => v
         {status === "sending" ? copy.sending : copy.submit}
       </button>
 
-      {status === "sent" && (
-        <p role="status" className="text-center text-sm font-medium text-primary">
-          {copy.sent}
-        </p>
-      )}
       {(status === "incomplete" || status === "failed") && (
         <p role="alert" className="text-center text-sm font-medium text-destructive">
           {copy[status]}

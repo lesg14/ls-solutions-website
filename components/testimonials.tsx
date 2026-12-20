@@ -2,16 +2,15 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Star } from "lucide-react"
-import { ReviewForm } from "@/components/review-form"
 import { useSitePreferences } from "@/components/site-preferences"
 import { loadReviews, reviewServices, type Review } from "@/lib/reviews"
 
 export function Testimonials() {
   const { locale, t } = useSitePreferences()
-  // null until the reviews load; the section stays hidden if they are unavailable.
-  const [reviews, setReviews] = useState<Review[] | null>(null)
+  // The section stays hidden until there is at least one published review.
+  const [reviews, setReviews] = useState<Review[]>([])
   const sectionRef = useRef<HTMLElement>(null)
-  const isReady = reviews !== null
+  const isReady = reviews.length > 0
 
   useEffect(() => {
     let cancelled = false
@@ -34,7 +33,7 @@ export function Testimonials() {
     }
   }, [isReady])
 
-  if (!reviews) return null
+  if (!isReady) return null
 
   const dateFormatter = new Intl.DateTimeFormat(locale, {
     dateStyle: "long",
@@ -55,49 +54,42 @@ export function Testimonials() {
           <h2 className="mt-2 text-balance font-heading text-3xl font-bold text-foreground md:text-4xl">
             {t.testimonials.title}
           </h2>
-          {reviews.length === 0 && (
-            <p className="mt-4 text-muted-foreground">{t.testimonials.empty}</p>
-          )}
         </div>
 
-        {reviews.length > 0 && (
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {reviews.map((review) => (
-              <figure
-                key={review.id}
-                className="flex min-w-0 flex-col gap-4 rounded-2xl border border-border bg-card p-6"
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {reviews.map((review) => (
+            <figure
+              key={review.id}
+              className="flex min-w-0 flex-col gap-4 rounded-2xl border border-border bg-card p-6"
+            >
+              <div
+                role="img"
+                aria-label={`${t.testimonials.form.rating}: ${review.rating}/5`}
+                className="flex gap-0.5"
               >
-                <div
-                  role="img"
-                  aria-label={`${t.testimonials.form.rating}: ${review.rating}/5`}
-                  className="flex gap-0.5"
-                >
-                  {[1, 2, 3, 4, 5].map((value) => (
-                    <Star
-                      key={value}
-                      className={`size-5 ${value <= review.rating ? "fill-brand-orange text-brand-orange" : "text-muted-foreground/40"}`}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <blockquote className="flex-1 whitespace-pre-line text-sm leading-relaxed text-card-foreground wrap-anywhere">
-                  {review.comment}
-                </blockquote>
-                <figcaption className="text-sm wrap-anywhere">
-                  <span className="block font-semibold text-card-foreground">{review.name}</span>
-                  <span className="block text-muted-foreground">
-                    {t.contact.serviceOptions[reviewServices.indexOf(review.service)]}
-                  </span>
-                  <time dateTime={review.created_at} className="text-xs text-muted-foreground">
-                    {dateFormatter.format(new Date(review.created_at))}
-                  </time>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-
-        <ReviewForm onPublished={(review) => setReviews((current) => [review, ...(current ?? [])])} />
+                {[1, 2, 3, 4, 5].map((value) => (
+                  <Star
+                    key={value}
+                    className={`size-5 ${value <= review.rating ? "fill-brand-orange text-brand-orange" : "text-muted-foreground/40"}`}
+                    aria-hidden="true"
+                  />
+                ))}
+              </div>
+              <blockquote className="flex-1 whitespace-pre-line text-sm leading-relaxed text-card-foreground wrap-anywhere">
+                {review.comment}
+              </blockquote>
+              <figcaption className="text-sm wrap-anywhere">
+                <span className="block font-semibold text-card-foreground">{review.name}</span>
+                <span className="block text-muted-foreground">
+                  {t.contact.serviceOptions[reviewServices.indexOf(review.service)]}
+                </span>
+                <time dateTime={review.created_at} className="text-xs text-muted-foreground">
+                  {dateFormatter.format(new Date(review.created_at))}
+                </time>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   )
