@@ -5,7 +5,16 @@ import { renderWithPreferences } from "@/test/render"
 
 vi.mock("@/lib/reviews", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/reviews")>()),
-  loadReviews: vi.fn().mockResolvedValue([]),
+  loadReviews: vi.fn().mockResolvedValue([
+    {
+      id: "1",
+      name: "Cliente de prueba",
+      service: "web",
+      rating: 5,
+      comment: "Comentario de prueba",
+      created_at: "2026-12-19T15:00:00Z",
+    },
+  ]),
 }))
 
 describe("Page", () => {
