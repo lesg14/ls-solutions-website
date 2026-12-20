@@ -69,8 +69,8 @@ Los datos de productos son públicos; nunca debes colocar claves `service_role`,
 
 ### Reseñas de clientes
 
-- Comparte `https://<dominio>/#testimonios` con el cliente al terminar un servicio.
-- Las reseñas se publican sin revisión previa; el sitio muestra las 9 más recientes.
+- Al terminar un servicio, envía al cliente el enlace `https://<dominio>/calificar`. La página no aparece en el menú ni en buscadores.
+- Las reseñas se publican sin revisión previa; la página principal muestra las 9 más recientes y oculta la sección si no hay ninguna.
 - Para ocultar una, cambia `is_visible` a `false` en la tabla `reviews` desde el panel de Supabase.
 - La base de datos acepta un máximo de 10 reseñas por hora para limitar el spam.
 
