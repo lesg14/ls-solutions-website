@@ -25,7 +25,6 @@ export const metadata: Metadata = {
     'LS Solutions ofrece mantenimiento de computadores, instalación de sistemas operativos y Office, venta de componentes, repotenciación de equipos, desarrollo web y automatización de procesos en Colombia.',
   applicationName: 'LS Solutions',
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'es_CO',
