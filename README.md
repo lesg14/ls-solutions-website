@@ -4,7 +4,9 @@ Sitio corporativo responsive para presentar los servicios técnicos, proyectos, 
 
 ## Funciones actuales
 
-- Página principal con servicios, portafolio, información corporativa y contacto por WhatsApp.
+- Página principal con servicios, portafolio, información corporativa, preguntas frecuentes y contacto por WhatsApp.
+- Reseñas de clientes con calificación de 1 a 5, publicadas automáticamente mediante Supabase.
+- Cobertura y horario de atención, editables en `lib/business.ts`.
 - Tema claro/oscuro e idioma español, inglés y francés.
 - Analítica de Vercel y eventos de intención de contacto por WhatsApp.
 - Monitorización de errores del catálogo de Supabase cuando se habilite.
@@ -27,7 +29,7 @@ pnpm dev
 
 Abre `http://localhost:3000`.
 
-`NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` son necesarios únicamente cuando se monte el componente del catálogo. Las operaciones públicas de productos usan Row Level Security y únicamente admiten lectura anónima.
+`NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` son necesarios para las reseñas y, cuando se monte, para el catálogo. Sin ellos, la sección de testimonios permanece oculta. Las operaciones públicas de productos usan Row Level Security y únicamente admiten lectura anónima.
 
 ## Calidad y validación
 
@@ -59,11 +61,18 @@ Las pruebas usan un servidor Next.js en `http://127.0.0.1:3100`, validan navegac
 
 1. Configura `NEXT_PUBLIC_SITE_URL` con el dominio canónico de producción.
 2. Activa Vercel Web Analytics para el proyecto.
-3. Si se habilita el catálogo, configura las variables públicas de Supabase.
-4. Para crear la tabla y políticas, ejecuta `supabase/schema.sql` en el editor SQL de Supabase.
+3. Configura las variables públicas de Supabase y ejecuta `supabase/reviews.sql` en su editor SQL para activar las reseñas.
+4. Para crear la tabla y políticas del catálogo, ejecuta `supabase/schema.sql` en el editor SQL de Supabase.
 5. Verifica que CI esté en verde antes de desplegar.
 
 Los datos de productos son públicos; nunca debes colocar claves `service_role`, contraseñas o secretos del servidor en variables `NEXT_PUBLIC_*`.
+
+### Reseñas de clientes
+
+- Comparte `https://<dominio>/#testimonios` con el cliente al terminar un servicio.
+- Las reseñas se publican sin revisión previa; el sitio muestra las 9 más recientes.
+- Para ocultar una, cambia `is_visible` a `false` en la tabla `reviews` desde el panel de Supabase.
+- La base de datos acepta un máximo de 10 reseñas por hora para limitar el spam.
 
 ### Eventos analíticos
 
@@ -90,4 +99,4 @@ Los eventos personalizados de Vercel requieren un plan Pro o Enterprise. En prod
 
 ## CI
 
-GitHub Actions ejecuta typecheck, lint, pruebas unitarias/componentes y el build de producción. La versión de pnpm se obtiene del campo `packageManager` de `package.json`.
+GitHub Actions ejecuta typecheck, lint, pruebas unitarias/componentes, el build de producción y las pruebas E2E en cada pull request y push a `master`. La versión de pnpm se obtiene del campo `packageManager` de `package.json`.
