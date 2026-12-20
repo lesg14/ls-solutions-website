@@ -13,7 +13,7 @@ export function About() {
         <div className="relative order-last md:order-first">
           <Image
             src="/images/workspace.png"
-            alt="Espacio de trabajo con laptop y componentes de computador"
+            alt={t.about.imageAlt}
             width={640}
             height={520}
             className="rounded-2xl border border-border object-cover shadow-lg"

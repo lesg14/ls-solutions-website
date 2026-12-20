@@ -59,7 +59,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
-        <a href="#inicio" className="flex items-center gap-2.5" aria-label="LS Solutions inicio">
+        <a href="#inicio" className="flex items-center gap-2.5" aria-label={t.nav.home}>
           <span className="flex size-11 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-primary/15">
             <Image
               src="/images/ls-solutions-mark.png"
@@ -76,7 +76,7 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Navegación principal">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label={t.nav.mainLabel}>
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -91,7 +91,7 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 lg:flex">
           <PreferenceControls />
           <a
-            href={whatsappLink("Hola LS Solutions, quiero más información sobre sus servicios.")}
+            href={whatsappLink(t.whatsapp.servicesInfo)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppConversion("header")}
@@ -106,7 +106,7 @@ export function SiteHeader() {
           type="button"
           className="inline-flex items-center justify-center rounded-md p-2 text-foreground lg:hidden"
           onClick={() => setOpen((value) => !value)}
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
           aria-expanded={open}
         >
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
@@ -115,7 +115,7 @@ export function SiteHeader() {
 
       {open && (
         <div className="border-t border-border bg-background lg:hidden">
-          <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4" aria-label="Navegación móvil">
+          <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4" aria-label={t.nav.mobileLabel}>
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -127,7 +127,7 @@ export function SiteHeader() {
               </a>
             ))}
             <a
-              href={whatsappLink("Hola LS Solutions, quiero más información sobre sus servicios.")}
+              href={whatsappLink(t.whatsapp.servicesInfo)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {

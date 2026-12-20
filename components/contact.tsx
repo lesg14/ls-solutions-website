@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react"
 import { Phone, Send } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
+import { Availability } from "@/components/availability"
 import { WhatsappIcon, InstagramIcon, FacebookIcon } from "@/components/brand-icons"
 import { siteConfig, whatsappLink } from "@/lib/site"
 import { useSitePreferences } from "@/components/site-preferences"
@@ -18,9 +19,9 @@ export function Contact() {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const text =
-      `Hola LS Solutions, soy ${name || "un cliente"}.` +
-      `\nServicio de interés: ${serviceOptions[serviceIndex]}.` +
-      (message ? `\nMensaje: ${message}` : "")
+      `${t.whatsapp.greeting} ${name || t.whatsapp.anonymous}.` +
+      `\n${t.contact.service}: ${serviceOptions[serviceIndex]}.` +
+      (message ? `\n${t.whatsapp.message}: ${message}` : "")
     trackWhatsAppConversion("contact-form", serviceOptions[serviceIndex])
     window.open(whatsappLink(text), "_blank", "noopener,noreferrer")
   }
@@ -29,7 +30,7 @@ export function Contact() {
     {
       label: "WhatsApp",
       value: siteConfig.whatsappDisplay,
-      href: whatsappLink("Hola LS Solutions, quiero más información."),
+      href: whatsappLink(t.whatsapp.info),
       Icon: WhatsappIcon,
     },
     { label: "Instagram", value: siteConfig.instagramHandle, href: siteConfig.instagram, Icon: InstagramIcon },
@@ -114,7 +115,7 @@ export function Contact() {
             <div className="rounded-2xl border border-border bg-card p-6 text-card-foreground dark:bg-secondary dark:text-secondary-foreground">
               <h3 className="font-heading text-lg font-semibold">{t.contact.direct}</h3>
               <a
-                href={whatsappLink("Hola LS Solutions, quiero más información.")}
+                href={whatsappLink(t.whatsapp.info)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppConversion("contact-direct")}
@@ -154,6 +155,8 @@ export function Contact() {
                 ))}
               </ul>
             </div>
+
+            <Availability />
           </div>
         </div>
       </div>

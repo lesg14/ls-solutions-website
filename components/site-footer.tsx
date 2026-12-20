@@ -22,7 +22,7 @@ export function SiteFooter() {
             <span className="flex size-12 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-white/15">
               <Image
                 src="/images/ls-solutions-mark.png"
-                alt="Logo de LS Solutions"
+                alt={t.footer.logoAlt}
                 width={475}
                 height={430}
                 className="h-full w-full object-contain p-0.5"
@@ -62,7 +62,7 @@ export function SiteFooter() {
         <div className="mx-auto max-w-6xl px-4 py-6 md:px-6">
           <div className="flex flex-col items-center justify-center gap-2 text-center text-xs text-muted-foreground sm:flex-row dark:text-secondary-foreground/50">
             <a href="/privacidad" className="underline-offset-4 hover:underline">
-              Política de privacidad
+              {t.footer.privacy}
             </a>
             <span aria-hidden="true" className="hidden sm:inline">·</span>
             <p>

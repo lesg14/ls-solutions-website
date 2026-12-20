@@ -62,7 +62,7 @@ export function Hero() {
               <dd className="text-xs text-muted-foreground dark:text-secondary-foreground/60">{t.hero.personalized}</dd>
             </div>
             <div>
-              <dt className="text-2xl font-bold text-primary">Rápida</dt>
+              <dt className="text-2xl font-bold text-primary">{t.hero.responseValue}</dt>
               <dd className="text-xs text-muted-foreground dark:text-secondary-foreground/60">{t.hero.response}</dd>
             </div>
           </dl>
@@ -75,7 +75,7 @@ export function Hero() {
           />
           <Image
             src="/images/hero-tech.png"
-            alt="Técnico de LS Solutions reparando un computador de escritorio"
+            alt={t.hero.imageAlt}
             width={720}
             height={720}
             className="relative rounded-2xl border border-foreground/10 object-cover shadow-2xl dark:border-secondary-foreground/10"
