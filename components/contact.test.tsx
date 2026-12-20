@@ -32,6 +32,19 @@ describe("Contact", () => {
     )
   })
 
+  it("writes the WhatsApp request in the selected language", async () => {
+    const user = userEvent.setup()
+    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null)
+    window.localStorage.setItem("ls-locale", "en")
+    renderWithPreferences(<Contact />)
+
+    await user.type(await screen.findByLabelText("Name"), "Luis")
+    await user.click(screen.getByRole("button", { name: "Send via WhatsApp" }))
+
+    const text = new URL(String(openSpy.mock.calls[0][0])).searchParams.get("text")
+    expect(text).toBe("Hello LS Solutions, I am Luis.\nService of interest: Computer maintenance.")
+  })
+
   it("exposes direct and social contact links", () => {
     renderWithPreferences(<Contact />)
 
