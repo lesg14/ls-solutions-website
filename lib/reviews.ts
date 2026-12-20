@@ -45,10 +45,9 @@ export async function loadReviews(): Promise<Review[]> {
   return data as Review[]
 }
 
-export async function submitReview(review: NewReview): Promise<Review> {
+export async function submitReview(review: NewReview): Promise<void> {
   const supabase = await getClient()
-  const { data, error } = await supabase.from("reviews").insert(review).select(COLUMNS).single()
+  const { error } = await supabase.from("reviews").insert(review)
 
   if (error) throw new Error(error.message)
-  return data as Review
 }

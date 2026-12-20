@@ -181,10 +181,9 @@ export const messages = {
     testimonials: {
       eyebrow: "Testimonios",
       title: "Lo que dicen nuestros clientes",
-      empty: "Aún no hay reseñas. ¡Sé la primera persona en compartir su experiencia!",
       form: {
         title: "Califica nuestro servicio",
-        description: "Cuéntanos cómo fue tu experiencia. Tu reseña se publicará de inmediato en esta página.",
+        description: "Cuéntanos cómo fue tu experiencia. Tu reseña se publicará de inmediato en nuestro sitio.",
         rating: "Calificación",
         name: "Nombre",
         service: "Servicio recibido",
@@ -193,6 +192,7 @@ export const messages = {
         submit: "Publicar reseña",
         sending: "Publicando...",
         sent: "¡Gracias! Tu reseña ya está publicada.",
+        view: "Ver mi reseña en el sitio",
         incomplete: "Elige una calificación, escribe tu nombre y un comentario de al menos 10 caracteres.",
         failed: "No pudimos publicar tu reseña. Inténtalo de nuevo más tarde.",
       },
@@ -358,10 +358,9 @@ export const messages = {
     testimonials: {
       eyebrow: "Testimonials",
       title: "What our customers say",
-      empty: "There are no reviews yet. Be the first to share your experience!",
       form: {
         title: "Rate our service",
-        description: "Tell us about your experience. Your review will be published on this page immediately.",
+        description: "Tell us about your experience. Your review will be published on our site immediately.",
         rating: "Rating",
         name: "Name",
         service: "Service received",
@@ -370,6 +369,7 @@ export const messages = {
         submit: "Publish review",
         sending: "Publishing...",
         sent: "Thank you! Your review is now published.",
+        view: "See my review on the site",
         incomplete: "Choose a rating, enter your name, and write a comment of at least 10 characters.",
         failed: "We could not publish your review. Please try again later.",
       },
@@ -535,10 +535,9 @@ export const messages = {
     testimonials: {
       eyebrow: "Témoignages",
       title: "Ce que disent nos clients",
-      empty: "Il n'y a pas encore d'avis. Soyez la première personne à partager votre expérience !",
       form: {
         title: "Évaluez notre service",
-        description: "Racontez-nous votre expérience. Votre avis sera publié immédiatement sur cette page.",
+        description: "Racontez-nous votre expérience. Votre avis sera publié immédiatement sur notre site.",
         rating: "Note",
         name: "Nom",
         service: "Service reçu",
@@ -547,6 +546,7 @@ export const messages = {
         submit: "Publier l'avis",
         sending: "Publication...",
         sent: "Merci ! Votre avis est maintenant publié.",
+        view: "Voir mon avis sur le site",
         incomplete: "Choisissez une note, indiquez votre nom et écrivez un commentaire d'au moins 10 caractères.",
         failed: "Nous n'avons pas pu publier votre avis. Veuillez réessayer plus tard.",
       },
